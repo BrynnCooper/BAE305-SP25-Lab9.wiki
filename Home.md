@@ -17,6 +17,7 @@ The goal of this lab is to learn how to use an ultrasonic distance module as a s
 4. Motor Driver
 5. Battery Pack
 6. Circuit Configuration from Lab 8
+7. Computer running Arduino IDE and Chrome browser
 
 # Assembly Procedures
 Provide basic summary of steps performed in lab (**Do not copy and paste from lab assignment.**) The important part here is to provide detail that you had to develop in the lab which will be more important in later labs.
