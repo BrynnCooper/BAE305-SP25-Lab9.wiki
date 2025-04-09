@@ -288,33 +288,31 @@ This section deals with the method for obtaining your results. Make sure to be c
 * To measure the capacitance of the capacitor we used the DMM in mode X.
 
 If your lab requires code then this sections should be the one that describes the code. Like this:
-```c++
-void recvWithEndMarker() {
-    static byte ndx = 0;
-    char endMarker = '\n';
-    char rc;
-    
-    while (mySerial.available() > 0 && newData == false) {
-        rc = mySerial.read();
 
-        if (rc != endMarker) {
-            receivedChars[ndx] = rc;
-            ndx++;
-            if (ndx >= numChars) {
-                ndx = numChars - 1;
-            }
-        }
-        else {
-            receivedChars[ndx] = '\0'; // terminate the string
-            ndx = 0;
-            newData = true;
-        }
-    }
-}
-```
+
+
 # Test Results
 
-1. The modified code for step 1.1 of this lab are shown below.
+1. The modified code for step 1.1 of this lab are shown below. First, we included the PID library and defined all of the variables. This is located at the beginning of the code.
+
+```c++
+#include <SoftwareSerial.h>
+#include <PID_v2.h>
+
+// Define PID control variables
+double setpoint = 0.0;   // Desired value
+double measurement = 0.0; // Current sensor reading
+double output = 0.0;      // PID controller output
+
+// Define PID tuning parameters
+double Kp = 1.0;  // Proportional gain
+double Ki = 0.0;  // Integral gain
+double Kd = 0.0;  // Derivative gain
+
+PID myPID(&measurement, &output, &setpoint, Kp, Ki, Kd, DIRECT);
+```
+We then added
+
 
 
 
