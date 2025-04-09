@@ -1,5 +1,5 @@
 # BAE305-SP25-Lab9
-Leah's and Brynns Lab 9 Report
+Leah and Brynn's Lab 9 Report
 # Laboratory Report for Lab 9 of BAE305 Spring 2024
 # Lab 9 – PID Feedback Controller
 * By: Leah Moylan and Brynn Cooper
@@ -637,16 +637,9 @@ void moveBasedOnDistance() {
 Note that we wrote a function indicating whether the robot would move forward or back. This function is Error = setpoint - measurement. When the error < 0 it would move backward, but when error > 0 it would move forward. 
 
 # Discussion
-
-Did you make any design decisions that had an impact on the results? How did they impact the results? What do the results mean?
-
-Think about the lab exercises and make any interesting observation or analysis in this section too. Show that you learned something in this lab.
-
-Write about the function error = setpoint - measurement?
-
+The main design decision we had to make in this lab was defining the tuning parameters: Kp (proportional gain), Ki (integral gain), and Kd (derivative gain). We tested out different values for each parameter and observed how the robot responded. When our proportional gain gain was too high, our robot responded too quickly and overshot the correct distance. When our integral gain was too low, our robot never got to the distance setpoint because the accumulated error wasn't being eliminated. Our first test value for derivative gain was 1 which ended up being about right. After testing multiple Kp and Ki values we landed on Kp = 0.5 and Ki = 0.5. These values allowed the robot to correct its errors without overshooting too much and too quickly. A different combination of tuning parameters may have worked just as well, but these are the ones we found the most success with. Additionally, we found it helpful to restart the robot after we made design changes so that we weren't starting off each test with accumulated error.
 
 # Conclusion
 Summarize what your aim was, what you did and what were the most important results. If you have any ideas or feedback about the lab you can propose them here (no complaints).
 
-In summary, we measured the resistance using the DMM we found out that most of the resistors fell within the tolerance.
-We also used a sensor and an Arduino controller to read a physical value. The error was acceptable/ too large. I think the resistance and capacitance measurements were long and repetitive, a better use of this time would have been to use the mathematical options of the oscilloscope.
+In this lab, we created a PID control to keep our robot from previous labs at a set distance from the wall. We added a PID control library to our robot code and fine tuned the parameters to keep o
